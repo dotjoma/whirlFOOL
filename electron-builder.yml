@@ -1,0 +1,35 @@
+productName: Password Cracker
+appId: org.krema.passwordcracker
+asar: true
+asarUnpack:
+  - node_modules/yauzl/**/*
+
+files:
+  - dist
+  - node_modules
+  - package.json
+
+win:
+  target:
+    - nsis
+  publisherName: "Krema"
+  sign: null
+  signingHashAlgorithms: []
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Password Cracker
+
+directories:
+  app: release/app
+  buildResources: assets
+  output: release/build
+
+extraResources:
+  - ./assets/**
+
+# Disable code signing completely
+forceCodeSigning: false
